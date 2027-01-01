@@ -41,17 +41,16 @@ https://papancerita-ai.aibou72.workers.dev
 
 Health check: https://papancerita-ai.aibou72.workers.dev/api/health
 Deploy 1 Jan 2027 di Cloudflare Workers akun Herdin, gratis tanpa kartu.
-**Catatan jujur (1 Jan 2027):** live app masih mode mock karena secret
-`GEMINI_API_KEY` belum dipasang di Worker. Key Gemini Herdin tersimpan
-di Secure Vault (connector custom.gemini) dan terbukti hidup lewat
-connector (HTTP 200, model `gemini-3.5-flash-lite`), tetapi nilai key
-tidak pernah bisa dibaca keluar dari vault, jadi Muse tidak bisa
-memindahkannya ke Cloudflare. Herdin perlu memasang key yang sama
-langsung di dashboard Cloudflare (Workers → papancerita-ai → Settings
-→ Variables and Secrets → Add secret `GEMINI_API_KEY`), tanpa lewat
-chat. Aturan resmi: proyek yang gagal verifikasi Gemini API
-didiskualifikasi, jadi secret itu WAJIB dipasang dan dites 1× generate
-mode Gemini (health = `mode: gemini`) sebelum submit final.
+**Terverifikasi mode Gemini asli (1 Jan 2027 14:13–14:16 WIB):**
+Herdin memasang secret `GEMINI_API_KEY` langsung di dashboard
+Cloudflare (Value encrypted, tanpa lewat chat). Health balas
+`{"ok":true,"mode":"gemini","model":"gemini-3.5-flash-lite"}` dan
+generate live 3× lolos mode `gemini` (5 adegan, ±4–5 detik), termasuk
+ide "kenapa garam dulu dipakai jadi gaji" → judul "Kenapa Garam Dulu
+Jadi Gaji?". Worker ditambah retry otomatis 3× bila JSON Gemini sesekali
+tidak valid, lalu redeploy dengan secret dipertahankan (binding
+inherit) dan dites ulang lolos. Syarat verifikasi runtime Gemini API
+terpenuhi.
 
 ## 4. Public GitHub repository
 
@@ -111,9 +110,8 @@ tanpa paywall, demo hanya menampilkan fitur yang dibangun selama acara.
 ## Checklist sebelum klik submit
 
 - [x] Live app URL publik jalan (Cloudflare Workers, gratis)
-- [ ] Herdin pasang secret `GEMINI_API_KEY` di dashboard Cloudflare
-      (key vault tidak bisa dibaca keluar oleh Muse), lalu Muse tes
-      generate mode Gemini asli sampai health = gemini
+- [x] Herdin pasang secret `GEMINI_API_KEY` di dashboard Cloudflare
+      1 Jan 2027, health = gemini, generate live 3× mode Gemini asli
 - [x] Repo publik https://github.com/herdin72/papancerita-ai terbit
 - [x] Video demo 81 detik publik: https://youtu.be/xPpNhquEA2c
 - [ ] Tempel pitch/deskripsi/penjelasan Gemini di atas ke form

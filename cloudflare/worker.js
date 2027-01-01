@@ -42,13 +42,22 @@ function mock(p){
 async function gemini(p, env){
  const model = env.GEMINI_MODEL || "gemini-3.5-flash-lite";
  const prompt = `Kamu agen workflow konten animasi pendek Indonesia. Buat paket produksi dari ide berikut. Balas HANYA JSON valid, tanpa markdown, skema persis: {"title":str,"hook":str,"logline":str,"cast":[str],"character_sheet":[{"name":str,"look":str,"voice":str}],"scenes":[{"scene":int,"title":str,"duration_sec":number,"setting":str,"action":str,"dialogue":str,"camera":str,"visual_prompt_en":str,"subtitle_id":str}],"caption":str,"hashtags":[str],"qc_checklist":[str]} Aturan: dialog Bahasa Indonesia natural; hook adegan 1; adegan 30dtk=4,45dtk=5,60dtk=6; visual_prompt_en Inggris, 2D chibi, vertikal 9:16, tanpa teks, sebut ciri visual karakter tiap prompt; tanpa wajah/data pribadi orang asli. Ide: ${clean(p.idea)} Kategori: ${p.category} | Durasi: ${p.duration} detik | Platform: ${p.platform} | Nada: ${p.tone}`;
- const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,{
-  method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":env.GEMINI_API_KEY},
-  body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{responseMimeType:"application/json",temperature:0.8}})});
- if(!r.ok) throw new Error("Gemini HTTP "+r.status);
- const data=await r.json();
- const out=JSON.parse(data.candidates[0].content.parts[0].text);
- if(!out.title||!out.hook||!out.scenes?.length||!out.scenes.every(s=>s.dialogue&&s.visual_prompt_en)) throw new Error("skema tidak valid");
+ let out=null, lastErr=null;
+ for(let attempt=0; attempt<3 && !out; attempt++){
+  try{
+   const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,{
+    method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":env.GEMINI_API_KEY},
+    body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{responseMimeType:"application/json",temperature:0.7,maxOutputTokens:8192}})});
+   if(!r.ok) throw new Error("Gemini HTTP "+r.status);
+   const data=await r.json();
+   const text=(data.candidates?.[0]?.content?.parts||[]).map(x=>x.text||"").join("")
+    .replace(/^```(?:json)?\s*/i,"").replace(/\s*```$/,"").trim();
+   const parsed=JSON.parse(text);
+   if(!parsed.title||!parsed.hook||!parsed.scenes?.length||!parsed.scenes.every(s=>s.dialogue&&s.visual_prompt_en)) throw new Error("skema tidak valid");
+   out=parsed;
+  }catch(e){ lastErr=e; }
+ }
+ if(!out) throw lastErr||new Error("Gemini gagal");
  out.character_sheet??=[]; out.caption??=out.hook; out.hashtags??=["#animasiindonesia","#shorts"];
  out.qc_checklist??=["Hook di 2 detik pertama","Subtitle terbaca di HP","Karakter konsisten antar adegan"];
  return {...out,mode:"gemini",model,category:p.category,platform:p.platform,duration_sec:+p.duration||45,tone:p.tone,pipeline:["Ide","Hook","Naskah","Storyboard","Caption","QC"]};
