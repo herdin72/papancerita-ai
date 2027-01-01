@@ -1,0 +1,107 @@
+{
+  "mode": "mock",
+  "title": "Kenapa garam dulu dipakai jadi gaji",
+  "category": "Fakta unik",
+  "platform": "YouTube Shorts",
+  "duration_sec": 45,
+  "tone": "lucu",
+  "hook": "\"Kenapa garam dulu dipakai jadi gaji... tapi kok endingnya begini?!\"",
+  "logline": "Asep dan Siti membongkar soal kenapa garam dulu dipakai jadi gaji dengan analogi kampung yang gampang dicerna dalam 45 detik.",
+  "cast": [
+    "Asep",
+    "Siti"
+  ],
+  "character_sheet": [
+    {
+      "name": "Asep",
+      "look": "pria 30-an, kaos hijau, peci hitam, senyum lebar",
+      "voice": "ceria, logat Sunda ringan"
+    },
+    {
+      "name": "Siti",
+      "look": "wanita 20-an, hijab kuning, daster batik cokelat",
+      "voice": "lembut, sabar, suka menganalogikan"
+    }
+  ],
+  "scenes": [
+    {
+      "scene": 1,
+      "title": "Pembuka / hook",
+      "duration_sec": 9.0,
+      "setting": "warung kopi kampung, sore santai",
+      "action": "Asep menatap kamera, kaget.",
+      "dialogue": "Asep: \"Lho, kenapa garam dulu dipakai jadi gaji? Kok bisa?!\"",
+      "camera": "close-up wajah kaget, zoom cepat",
+      "visual_prompt_en": "2D chibi animation still, Indonesian village, warung kopi kampung, sore santai, Asep (pria 30-an, kaos hijau, peci hitam, senyum lebar); Siti (wanita 20-an, hijab kuning, daster batik cokelat), same character design in every scene, Asep menatap kamera, kaget. close-up wajah kaget, zoom cepat, bright colors, clean line art, vertical 9:16, no text",
+      "subtitle_id": "Lho, kenapa garam dulu dipakai jadi gaji? Kok bisa?!"
+    },
+    {
+      "scene": 2,
+      "title": "Masalah muncul",
+      "duration_sec": 9.0,
+      "setting": "warung kopi kampung, sore santai",
+      "action": "Siti datang membawa masalahnya.",
+      "dialogue": "Siti: \"Tenang, ini ada penjelasannya. Dengerin dulu.\"",
+      "camera": "medium shot dua karakter",
+      "visual_prompt_en": "2D chibi animation still, Indonesian village, warung kopi kampung, sore santai, Asep (pria 30-an, kaos hijau, peci hitam, senyum lebar); Siti (wanita 20-an, hijab kuning, daster batik cokelat), same character design in every scene, Siti datang membawa masalahnya. medium shot dua karakter, bright colors, clean line art, vertical 9:16, no text",
+      "subtitle_id": "Tenang, ini ada penjelasannya. Dengerin dulu."
+    },
+    {
+      "scene": 3,
+      "title": "Penjelasan inti",
+      "duration_sec": 9.0,
+      "setting": "warung kopi kampung, sore santai",
+      "action": "Siti menjelaskan dengan analogi kampung sederhana.",
+      "dialogue": "Siti: \"Bayangin aja kayak antre di warung. Yang sabar, yang dapat duluan.\"",
+      "camera": "over-shoulder, papan tulis kecil",
+      "visual_prompt_en": "2D chibi animation still, Indonesian village, warung kopi kampung, sore santai, Asep (pria 30-an, kaos hijau, peci hitam, senyum lebar); Siti (wanita 20-an, hijab kuning, daster batik cokelat), same character design in every scene, Siti menjelaskan dengan analogi kampung sederhana. over-shoulder, papan tulis kecil, bright colors, clean line art, vertical 9:16, no text",
+      "subtitle_id": "Bayangin aja kayak antre di warung. Yang sabar, yang dapat duluan."
+    },
+    {
+      "scene": 4,
+      "title": "Bukti / contoh",
+      "duration_sec": 9.0,
+      "setting": "warung kopi kampung, sore santai",
+      "action": "Asep mencoba sendiri dan berhasil.",
+      "dialogue": "Asep: \"Oh! Ternyata gampang. Kenapa nggak dari tadi?\"",
+      "camera": "wide shot, gerakan komedi ringan",
+      "visual_prompt_en": "2D chibi animation still, Indonesian village, warung kopi kampung, sore santai, Asep (pria 30-an, kaos hijau, peci hitam, senyum lebar); Siti (wanita 20-an, hijab kuning, daster batik cokelat), same character design in every scene, Asep mencoba sendiri dan berhasil. wide shot, gerakan komedi ringan, bright colors, clean line art, vertical 9:16, no text",
+      "subtitle_id": "Oh! Ternyata gampang. Kenapa nggak dari tadi?"
+    },
+    {
+      "scene": 5,
+      "title": "Punchline",
+      "duration_sec": 9.0,
+      "setting": "warung kopi kampung, sore santai",
+      "action": "Siti memberi komentar penutup yang mengena.",
+      "dialogue": "Siti: \"Makanya, jangan panik dulu. Cek dulu, baru komentar.\"",
+      "camera": "close-up senyum, freeze frame",
+      "visual_prompt_en": "2D chibi animation still, Indonesian village, warung kopi kampung, sore santai, Asep (pria 30-an, kaos hijau, peci hitam, senyum lebar); Siti (wanita 20-an, hijab kuning, daster batik cokelat), same character design in every scene, Siti memberi komentar penutup yang mengena. close-up senyum, freeze frame, bright colors, clean line art, vertical 9:16, no text",
+      "subtitle_id": "Makanya, jangan panik dulu. Cek dulu, baru komentar."
+    }
+  ],
+  "caption": "\"Kenapa garam dulu dipakai jadi gaji... tapi kok endingnya begini?!\" 😱\nKenapa garam dulu dipakai jadi gaji ternyata sesederhana itu. Simpan biar nggak lupa!",
+  "hashtags": [
+    "#animasiindonesia",
+    "#edukasi",
+    "#faktaunik",
+    "#shorts"
+  ],
+  "qc_checklist": [
+    "Hook muncul di 2 detik pertama",
+    "Dialog bahasa Indonesia sehari-hari, tidak kaku",
+    "Desain karakter konsisten di semua adegan",
+    "Subtitle terbaca di layar HP (maks 2 baris)",
+    "Harga/angka yang disebut realistis dan dalam rupiah",
+    "Tidak ada wajah/data pribadi orang asli",
+    "Akun & jenis konten sesuai sebelum posting"
+  ],
+  "pipeline": [
+    "Ide",
+    "Hook",
+    "Naskah",
+    "Storyboard",
+    "Caption",
+    "QC"
+  ]
+}

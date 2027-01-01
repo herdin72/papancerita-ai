@@ -1,0 +1,12 @@
+name = "papancerita-ai"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+workers_dev = true
+
+[vars]
+GEMINI_MODEL = "gemini-2.5-flash"
+
+# Secret (jangan tulis nilainya di repo/chat):
+#   wrangler secret put GEMINI_API_KEY
+# Tanpa secret ini live app berjalan mode mock dan BELUM memenuhi
+# verifikasi runtime Gemini API.

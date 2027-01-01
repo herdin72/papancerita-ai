@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PapanCerita AI — Ide jadi storyboard animasi</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1>🎬 PapanCerita AI</h1>
+  <p>Ide satu kalimat → hook, naskah, storyboard, caption &amp; QC untuk animasi pendek Indonesia.</p>
+  <span id="mode" class="badge">memeriksa mode…</span>
+</header>
+
+<main>
+  <section class="card">
+    <label>Ide video
+      <input id="idea" type="text" value="kenapa garam dulu dipakai jadi gaji"
+             placeholder="mis. kenapa cicak bisa nempel di dinding">
+    </label>
+    <div class="row">
+      <label>Kategori
+        <select id="category">
+          <option value="edukasi">Edukasi kampung (Asep &amp; Siti)</option>
+          <option value="keluarga">Animasi keluarga (Rina, Budi, Aibou)</option>
+          <option value="fakta" selected>Fakta unik</option>
+          <option value="horor">Horor ringan</option>
+        </select>
+      </label>
+      <label>Durasi
+        <select id="duration">
+          <option value="30">30 detik</option>
+          <option value="45" selected>45 detik</option>
+          <option value="60">60 detik</option>
+        </select>
+      </label>
+      <label>Platform
+        <select id="platform">
+          <option>YouTube Shorts</option><option>TikTok</option>
+          <option>Facebook Reels</option><option>Instagram Reels</option>
+        </select>
+      </label>
+      <label>Nada
+        <select id="tone">
+          <option>lucu</option><option>hangat</option>
+          <option>penasaran</option><option>seram ringan</option>
+        </select>
+      </label>
+    </div>
+    <div class="chips">
+        <button type="button" class="chip" data-category="fakta" data-idea="kenapa garam dulu dipakai jadi gaji">💡 garam jadi gaji</button>
+        <button type="button" class="chip" data-category="edukasi" data-idea="kenapa cicak bisa nempel di dinding">🦎 cicak nempel</button>
+        <button type="button" class="chip" data-category="keluarga" data-idea="uang jajan lima ribu berubah jadi kopi bapak">☕ uang jajan jadi kopi</button>
+        <button type="button" class="chip" data-category="horor" data-idea="kentongan ronda bunyi sendiri tengah malam">🌙 kentongan bunyi sendiri</button>
+      </div>
+      <button id="go">Buat paket produksi</button>
+    <div id="pipeline" class="pipeline" hidden></div>
+  </section>
+
+  <section id="out" hidden>
+    <div class="card">
+      <h2 id="title"></h2>
+      <p><strong>Hook:</strong> <span id="hook"></span></p>
+      <p id="logline"></p>
+      <p id="meta" class="meta"></p>
+      <p id="note" class="note"></p>
+      <h3>Karakter (konsisten lintas adegan)</h3>
+      <ul id="cast"></ul>
+    </div>
+    <h3>Storyboard</h3>
+    <div id="scenes"></div>
+    <div class="card">
+      <h3>Caption</h3>
+      <pre id="caption"></pre>
+      <p id="tags"></p>
+      <h3>QC sebelum posting</h3>
+      <ul id="qc"></ul>
+      <div class="row">
+        <button id="dl-json" class="ghost">Unduh JSON</button>
+        <button id="dl-md" class="ghost">Unduh Markdown</button>
+        <button id="copy-all" class="ghost">Salin semua prompt</button>
+      </div>
+    </div>
+  </section>
+<footer><p>Dibangun untuk Gemini New Year Virtual Hackathon (Google DeepMind × Cerebral Valley).
+  Mode mock berjalan gratis tanpa key; mode Gemini API memakai key dari secret, tidak pernah disimpan di browser.</p></footer>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

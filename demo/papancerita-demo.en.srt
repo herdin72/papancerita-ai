@@ -1,0 +1,32 @@
+1
+00:00:00,000 --> 00:00:12,700
+Posting animation every day is hard. Not the rendering — the preparation.
+
+2
+00:00:12,700 --> 00:00:22,400
+Meet PapanCerita AI. One sentence of an idea is enough.
+
+3
+00:00:22,400 --> 00:00:35,988
+The Gemini agent builds the hook, script, storyboard, caption and QC.
+
+4
+00:00:35,988 --> 00:00:44,296
+Every scene has natural Indonesian dialogue and camera direction.
+
+5
+00:00:44,296 --> 00:00:53,324
+Copy-ready visual prompts, with consistent characters in every scene.
+
+6
+00:00:53,324 --> 00:01:01,176
+Caption, hashtags and a QC checklist — then just produce and post.
+
+7
+00:01:01,176 --> 00:01:10,180
+Switch category and the whole package adapts in seconds.
+
+8
+00:01:10,180 --> 00:01:21,128
+PapanCerita AI — built with the Gemini API.
+

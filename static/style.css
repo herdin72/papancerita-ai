@@ -1,0 +1,21 @@
+*{box-sizing:border-box}body{font-family:system-ui,sans-serif;margin:0;background:#101418;color:#eef2f5}
+header,main{max-width:880px;margin:auto;padding:20px}
+h1{margin:0}.badge{display:inline-block;margin-top:8px;padding:4px 10px;border-radius:99px;background:#1d5c38;font-size:13px}
+.card{background:#1a2129;border:1px solid #2b3644;border-radius:14px;padding:18px;margin:16px 0}
+label{display:block;margin:10px 0;font-size:14px;color:#b9c6d2}
+input,select{width:100%;margin-top:6px;padding:11px;border-radius:9px;border:1px solid #39485a;background:#0d1117;color:#fff;font-size:16px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+button{background:#f5b301;color:#111;border:0;border-radius:10px;padding:13px 20px;font-weight:700;font-size:16px;cursor:pointer;width:100%}
+button.ghost{background:#26313e;color:#fff}
+.pipeline{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.pipeline span{padding:5px 10px;border-radius:99px;background:#26313e;font-size:13px}
+.pipeline span.on{background:#f5b301;color:#111;font-weight:700}
+.scene{background:#1a2129;border:1px solid #2b3644;border-radius:14px;padding:16px;margin:12px 0}
+.scene h4{margin:0 0 8px}.prompt{background:#0d1117;border-radius:9px;padding:10px;font-size:13px;color:#9fd3a8;word-break:break-word}
+pre{white-space:pre-wrap}.note{color:#f5b301}
+
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.chip{width:auto;background:#26313e;color:#dbe6f0;padding:8px 12px;font-size:14px;font-weight:600}
+.chip:hover{background:#31404f}.meta{color:#8fb8d8;font-size:14px}
+footer{color:#7d8b99;font-size:13px;padding:8px 2px 28px}
+button:disabled{opacity:.6;cursor:wait}

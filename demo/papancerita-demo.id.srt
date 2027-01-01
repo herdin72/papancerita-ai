@@ -1,0 +1,32 @@
+1
+00:00:00,000 --> 00:00:12,700
+Posting animasi tiap hari itu berat. Bukan rendernya, tapi persiapannya. Hook, naskah, storyboard, caption, sampai QC.
+
+2
+00:00:12,700 --> 00:00:22,400
+Kenalin PapanCerita AI. Cukup satu kalimat ide, pilih kategori dan durasi, lalu klik tombolnya.
+
+3
+00:00:22,400 --> 00:00:35,988
+Agen Gemini menyusun hook, naskah, storyboard, caption, sampai QC. Hasilnya JSON terstruktur, langsung jadi kartu storyboard.
+
+4
+00:00:35,988 --> 00:00:44,296
+Tiap adegan ada dialog Indonesia yang natural, arahan kamera, dan durasi yang pas.
+
+5
+00:00:44,296 --> 00:00:53,324
+Prompt visual bahasa Inggris siap tempel ke generator gambar, karakternya konsisten berkat character sheet.
+
+6
+00:00:53,324 --> 00:01:01,176
+Caption, hashtag, dan checklist QC juga jadi. Tinggal produksi dan posting.
+
+7
+00:01:01,176 --> 00:01:10,180
+Ganti kategori ke horor ringan, seluruh paket menyesuaikan. Dari ide ke storyboard, hitungan detik.
+
+8
+00:01:10,180 --> 00:01:21,128
+PapanCerita AI, biar kreator kecil Indonesia bisa posting tiap hari tanpa kehabisan tenaga. Dibangun dengan Gemini API.
+
