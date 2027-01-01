@@ -40,7 +40,7 @@ function mock(p){
   pipeline:["Ide","Hook","Naskah","Storyboard","Caption","QC"]};
 }
 async function gemini(p, env){
- const model = env.GEMINI_MODEL || "gemini-2.5-flash";
+ const model = env.GEMINI_MODEL || "gemini-3.5-flash-lite";
  const prompt = `Kamu agen workflow konten animasi pendek Indonesia. Buat paket produksi dari ide berikut. Balas HANYA JSON valid, tanpa markdown, skema persis: {"title":str,"hook":str,"logline":str,"cast":[str],"character_sheet":[{"name":str,"look":str,"voice":str}],"scenes":[{"scene":int,"title":str,"duration_sec":number,"setting":str,"action":str,"dialogue":str,"camera":str,"visual_prompt_en":str,"subtitle_id":str}],"caption":str,"hashtags":[str],"qc_checklist":[str]} Aturan: dialog Bahasa Indonesia natural; hook adegan 1; adegan 30dtk=4,45dtk=5,60dtk=6; visual_prompt_en Inggris, 2D chibi, vertikal 9:16, tanpa teks, sebut ciri visual karakter tiap prompt; tanpa wajah/data pribadi orang asli. Ide: ${clean(p.idea)} Kategori: ${p.category} | Durasi: ${p.duration} detik | Platform: ${p.platform} | Nada: ${p.tone}`;
  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,{
   method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":env.GEMINI_API_KEY},
@@ -59,7 +59,7 @@ export default { async fetch(req, env){
  if(url.pathname==="/"||url.pathname==="/index.html")
   return new Response(HTML,{headers:{"Content-Type":"text/html; charset=utf-8"}});
  if(url.pathname==="/api/health")
-  return json({ok:true,mode:env.GEMINI_API_KEY?"gemini":"mock",model:env.GEMINI_MODEL||"gemini-2.5-flash",app:"PapanCerita AI"});
+  return json({ok:true,mode:env.GEMINI_API_KEY?"gemini":"mock",model:env.GEMINI_MODEL||"gemini-3.5-flash-lite",app:"PapanCerita AI"});
  if(url.pathname==="/api/generate"&&req.method==="POST"){
   let p={}; try{p=await req.json();}catch{}
   p={idea:p.idea||"",category:p.category||"edukasi",duration:p.duration||45,platform:p.platform||"YouTube Shorts",tone:p.tone||"lucu"};

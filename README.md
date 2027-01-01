@@ -26,10 +26,10 @@ Key **tidak pernah** ditulis ke file repo atau ditempel di chat. Simpan di
 secret store / environment saat menjalankan:
 
 ```bash
-GEMINI_MODEL=gemini-2.5-flash python3 app.py  # GEMINI_API_KEY diisi dari secret store
+GEMINI_MODEL=gemini-3.5-flash-lite python3 app.py  # GEMINI_API_KEY diisi dari secret store
 ```
 
-- Model default `gemini-2.5-flash` (cek ketersediaan free tier terbaru di
+- Model default `gemini-3.5-flash-lite` (cek ketersediaan free tier terbaru di
   AI Studio sebelum submit; ganti lewat env `GEMINI_MODEL` bila perlu).
 - Kalau API gagal/kuota habis, app otomatis fallback ke mock dan menampilkan
   catatan jujur di UI — demo tetap jalan.

@@ -41,40 +41,39 @@ https://papancerita-ai.aibou72.workers.dev
 
 Health check: https://papancerita-ai.aibou72.workers.dev/api/health
 Deploy 1 Jan 2027 di Cloudflare Workers akun Herdin, gratis tanpa kartu.
-**Catatan jujur:** saat ini live app masih mode mock karena secret
-`GEMINI_API_KEY` belum dipasang di Worker. Aturan resmi: proyek yang
-gagal verifikasi Gemini API didiskualifikasi, jadi secret itu WAJIB
-dipasang dan dites 1× generate mode Gemini sebelum submit final.
+**Catatan jujur (1 Jan 2027):** live app masih mode mock karena secret
+`GEMINI_API_KEY` belum dipasang di Worker. Key Gemini Herdin tersimpan
+di Secure Vault (connector custom.gemini) dan terbukti hidup lewat
+connector (HTTP 200, model `gemini-3.5-flash-lite`), tetapi nilai key
+tidak pernah bisa dibaca keluar dari vault, jadi Muse tidak bisa
+memindahkannya ke Cloudflare. Herdin perlu memasang key yang sama
+langsung di dashboard Cloudflare (Workers → papancerita-ai → Settings
+→ Variables and Secrets → Add secret `GEMINI_API_KEY`), tanpa lewat
+chat. Aturan resmi: proyek yang gagal verifikasi Gemini API
+didiskualifikasi, jadi secret itu WAJIB dipasang dan dites 1× generate
+mode Gemini (health = `mode: gemini`) sebelum submit final.
 
 ## 4. Public GitHub repository
 
-Belum terbit. Koneksi GitHub Muse tidak bisa membuat repo baru (403,
-sudah terverifikasi di proyek sebelumnya), jadi Herdin membuat repo
-kosong publik dulu, lalu isi folder ini dipush:
+https://github.com/herdin72/papancerita-ai
 
-https://github.com/new?name=papancerita-ai&visibility=public
-
-Nama repo target: `herdin72/papancerita-ai`. Isi yang dipush: `app.py`,
-`static/`, `cloudflare/worker.js` + `wrangler.toml` + `build_worker.py`,
-`README.md`, `SUBMISSION.md`, `PITCH.md`, `DEMO_SCRIPT.md`, `demo/`
-(video + subtitle), `samples/`, `tests/`, `.env.example`, `.gitignore`.
-JANGAN push `.env`, key apa pun, atau `__pycache__/`.
+Sudah terbit publik 1 Jan 2027, isi bersih tanpa key/secret.
 
 ## 5. Demo video 1–2 menit (publik)
 
-File siap: `demo/papancerita-demo.mp4` — **81 detik**, 1280×720, VO
-Bahasa Indonesia, subtitle Inggris terbakar (memenuhi syarat English /
-subtitled in English) + file `demo/papancerita-demo.en.srt` dan
-`demo/papancerita-demo.id.srt`. Belum terupload publik. Upload ke
-YouTube channel kampanye @herdinmursyidan4738 (BUKAN @aibou_72 yang
-animasi-only) sebagai publik/unlisted sesuai form, atau Vimeo/Loom,
-lalu tempel link-nya di sini sebelum submit.
+https://youtu.be/xPpNhquEA2c
+
+Sudah publik 1 Jan 2027 di channel kampanye @herdinmursyidan4738
+(bukan @aibou_72). Durasi 81 detik, 1280×720, VO Bahasa Indonesia,
+subtitle Inggris terbakar (memenuhi syarat English / subtitled in
+English). File lokal: `demo/papancerita-demo.mp4` + subtitle
+`demo/papancerita-demo.en.srt` / `.id.srt`.
 
 ## 6. How you used the Gemini API and Google tools (150–300 kata)
 
 PapanCerita AI calls the Gemini API at runtime on every generation.
 When a creator submits one idea sentence, the server builds a strict
-production prompt and calls `generateContent` on `gemini-2.5-flash`
+production prompt and calls `generateContent` on `gemini-3.5-flash-lite`
 (configurable via `GEMINI_MODEL`) with
 `responseMimeType: application/json`, so Gemini returns a structured
 package instead of free text: a two-second hook, logline, character
@@ -97,8 +96,7 @@ also runs locally as a dependency-free Python server. No third-party
 starter code or pre-existing project was reused; everything was built
 during the hackathon window.
 
-_(Hitungan kata paragraf di atas: cek ulang sebelum tempel, target
-150–300 kata.)_
+_(Hitungan kata paragraf di atas: 236 kata, di dalam syarat 150–300.)_
 
 ## 7. Team members
 
@@ -113,9 +111,10 @@ tanpa paywall, demo hanya menampilkan fitur yang dibangun selama acara.
 ## Checklist sebelum klik submit
 
 - [x] Live app URL publik jalan (Cloudflare Workers, gratis)
-- [ ] Pasang secret `GEMINI_API_KEY` di Worker lewat secret store
-      (bukan chat/repo), tes generate mode Gemini asli, health = gemini
-- [ ] Herdin buat repo publik `herdin72/papancerita-ai`, push isi bersih
-- [ ] Upload video demo 81 detik publik, tempel link
+- [ ] Herdin pasang secret `GEMINI_API_KEY` di dashboard Cloudflare
+      (key vault tidak bisa dibaca keluar oleh Muse), lalu Muse tes
+      generate mode Gemini asli sampai health = gemini
+- [x] Repo publik https://github.com/herdin72/papancerita-ai terbit
+- [x] Video demo 81 detik publik: https://youtu.be/xPpNhquEA2c
 - [ ] Tempel pitch/deskripsi/penjelasan Gemini di atas ke form
 - [ ] Submit sebelum 11 Jan 2027 14:59 WIB, simpan bukti konfirmasi
